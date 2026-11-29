@@ -48,7 +48,7 @@ function playerData(name) {
 
     const [title, artist, album, trackId] = run("playerctl", [
       "--player", name, "metadata", "--format",
-      "{{title}}\u001f{{artist}}\u001f{{mpris:trackid}}"
+      "{{title}}\u001f{{artist}}\u001f{{album}}\u001f{{mpris:trackid}}"
     ]).split("\u001f");
 
     if (!title?.trim() || !artist?.trim()) return null;
