@@ -85,6 +85,10 @@ function svg(theme, height, title, body) {
     '.leaf{transform-box:fill-box;transform-origin:50% 10%;animation:sway 2.7s ease-in-out infinite}' +
     '.photo{animation:photo 6.3s ease-in-out infinite}' +
     '.shine{animation:shine 4.5s cubic-bezier(.22,.8,.2,1) infinite}' +
+    '.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}' +
+    '.bookDrift{animation:bookDrift 5.8s ease-in-out infinite}' +
+    '.pageDrift{animation:pageDrift 6.5s ease-in-out infinite}' +
+    '.lampFlicker{animation:lampFlicker 2.7s ease-in-out infinite}' +
     '@keyframes spindle{to{transform:rotate(360deg)}}' +
     '@keyframes needle{0%,14%,81%,100%{transform:rotate(-12deg)}25%,72%{transform:rotate(3deg)}}' +
     '@keyframes pulse{0%,100%{opacity:.62}50%{opacity:1}}' +
@@ -94,6 +98,10 @@ function svg(theme, height, title, body) {
     '@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(13deg)}}' +
     '@keyframes photo{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(3px) rotate(1deg)}}' +
     '@keyframes shine{0%,15%,100%{opacity:0;transform:translateX(-250px)}34%,48%{opacity:.35}80%{opacity:0;transform:translateX(850px)}}' +
+    '@keyframes twinkle{0%,100%{opacity:.38;transform:scale(.82)}47%{opacity:1;transform:scale(1.22)}}' +
+    '@keyframes bookDrift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(.8deg)}}' +
+    '@keyframes pageDrift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}' +
+    '@keyframes lampFlicker{0%,100%{opacity:.56}12%{opacity:.94}16%{opacity:.64}52%{opacity:.95}69%{opacity:.72}}' +
     '@media(prefers-reduced-motion:reduce){*{animation:none!important}}' +
     '</style><rect width="880" height="' + height + '" fill="' + c.edge + '"/><g clip-path="url(#canvas)">' +
     body + '</g></svg>\n';
@@ -145,7 +153,7 @@ function silhouetteLandscape(x,y,w,h,kind='pine') {
 
 function hangingVines(x, y, scale, angle, variant = 0) {
   const leafColors = ["#343e2d", "#52633f", "#6f7849", "#283222", "#8b8555"];
-  let leaves = '<g class="leaf" transform="translate(' + x + ' ' + y + ') scale(' + scale + ') rotate(' + angle + ')">' +
+  let leaves = '<g transform="translate(' + x + ' ' + y + ') scale(' + scale + ') rotate(' + angle + ')"><g class="leaf">' +
     '<path d="M2 -12C-14 39 30 64 13 102S-7 146 24 188S13 242 33 286" fill="none" stroke="#666a43" stroke-width="3.5"/>';
   for (let i = 0; i < 22; i++) {
     const ly = 13 + i * 12.5;
@@ -156,7 +164,85 @@ function hangingVines(x, y, scale, angle, variant = 0) {
       'q' + (i % 2 ? -17 : 17) + ' ' + size + ' ' + (i % 2 ? -22 : 25) + ' ' + (-size * .2) +
       '" fill="' + leafColors[(i + variant) % leafColors.length] + '" opacity=".92"/>';
   }
-  return leaves + '</g>';
+  return leaves + '</g></g>';
+}
+
+
+function fairyLights(x, y, span, count = 15, dip = 20, shift = 0) {
+  let wire = '<g><path d="M' + x + ' ' + y;
+  for (let i = 1; i <= count; i++) {
+    const px = x + span*i/count;
+    const py = y + Math.sin(i*Math.PI/count)*dip + Math.sin(i*.8+shift)*3;
+    const mid = x + span*(i-.5)/count;
+    wire += 'Q' + mid.toFixed(1) + ' ' + (py+5).toFixed(1) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1);
+  }
+  wire += '" fill="none" stroke="#44372b" stroke-width="2.3" opacity=".9"/>';
+  for(let i=1;i<count;i++){
+    const px=x+span*i/count;
+    const py=y+Math.sin(i*Math.PI/count)*dip+Math.sin(i*.8+shift)*3;
+    const delay=((i*7)%13)*.24;
+    wire+='<g style="animation-delay:-'+delay.toFixed(2)+'s" class="twinkle">' +
+      '<path d="M'+px.toFixed(1)+' '+py.toFixed(1)+'v9" stroke="#45352a" stroke-width="1.6"/>'+
+      '<circle cx="'+px.toFixed(1)+'" cy="'+(py+13).toFixed(1)+'" r="16" fill="url(#lamplight)" opacity=".68"/>'+
+      '<ellipse cx="'+px.toFixed(1)+'" cy="'+(py+12).toFixed(1)+'" rx="4.8" ry="6" fill="#f5b76d"/>'+
+      '<ellipse cx="'+px.toFixed(1)+'" cy="'+(py+11).toFixed(1)+'" rx="2.1" ry="3.2" fill="#fff3d6" opacity=".96"/>'+
+      '</g>';
+  }
+  return wire+'</g>';
+}
+
+function bookStack(x, y, scale = 1, rotation = -5, seed = 4) {
+  const colors=["#4a382f","#917058","#3b3330","#826044","#d2b899","#554439","#a37a58"];
+  let out='<g transform="translate('+x+' '+y+') rotate('+rotation+') scale('+scale+')"><g class="bookDrift">' +
+    '<ellipse cx="112" cy="91" rx="132" ry="13" fill="#090807" opacity=".62" filter="url(#shadow)"/>';
+  for(let i=0;i<5;i++){
+    const width=168+(i*19+seed*7)%81;
+    const offset=(5-i)*7+(i%2)*9;
+    const y0=69-i*17;
+    const color=colors[(i+seed)%colors.length];
+    out+='<g transform="rotate('+(-2+i*1.3)+' '+(offset+width/2)+' '+(y0+9)+')">' +
+      '<rect x="'+offset+'" y="'+(y0+4)+'" width="'+width+'" height="20" rx="2" fill="#090807" opacity=".52"/>' +
+      '<rect x="'+offset+'" y="'+y0+'" width="'+width+'" height="17" fill="'+color+'" stroke="#c4a27d" stroke-opacity=".38"/>' +
+      '<path d="M'+(offset+7)+' '+(y0+4)+'h'+(width-14)+'M'+(offset+8)+' '+(y0+13)+'h'+(width-16)+'" stroke="#e6d1ad" stroke-opacity=".44" stroke-width=".8"/>' +
+      '<path d="M'+(offset+7)+' '+y0+'v17M'+(offset+width-7)+' '+y0+'v17" stroke="#1e1917" stroke-opacity=".7" stroke-width="1.4"/>' +
+      '<path d="M'+(offset+width)+' '+y0+'l10 5v17l-10-5Z" fill="#cbb18d" stroke="#4c3c2f" stroke-width=".7"/>' +
+      '<path d="M'+(offset+width+3)+' '+(y0+7)+'v11M'+(offset+width+5)+' '+(y0+8)+'v10M'+(offset+width+7)+' '+(y0+8)+'v10" stroke="#6f5946" stroke-width=".6" opacity=".65"/>' +
+      '</g>';
+  }
+  out+='<path d="M183 2l9 51" stroke="#8c322a" stroke-width="4" opacity=".85"/>' +
+    '<path d="M188 51l9 16-7-5-8 7 3-18" fill="#8c322a"/></g></g>';
+  return out;
+}
+
+function floatingPage(x,y,w,h,rotation=-8){
+  return '<g transform="rotate('+rotation+' '+(x+w/2)+' '+(y+h/2)+')"><g class="pageDrift">' +
+    '<path d="M'+x+' '+(y+3)+'L'+(x+w)+' '+y+'L'+(x+w+5)+' '+(y+h-8)+'L'+(x+w-9)+' '+(y+h)+'L'+(x+6)+' '+(y+h-3)+'Z" fill="#0f0b09" opacity=".5" filter="url(#shadow)"/>' +
+    '<path d="M'+x+' '+(y+3)+'L'+(x+w)+' '+y+'L'+(x+w+5)+' '+(y+h-8)+'L'+(x+w-9)+' '+(y+h)+'L'+(x+6)+' '+(y+h-3)+'Z" fill="#dfc5a2"/>' +
+    Array.from({length:5},(_,i)=>'<path d="M'+(x+12)+' '+(y+15+i*9)+'h'+(w-29-i%2*16)+'" stroke="#694b33" stroke-width="1" opacity=".34"/>').join('')+
+    '</g></g>';
+}
+
+
+function ivoryFloral(x,y){
+  let result='<g transform="translate('+x+' '+y+') rotate(-17)"><path d="M0 30Q58 -8 131 7" stroke="#79623f" stroke-width="3" opacity=".76" fill="none"/>';
+  for(let i=0;i<12;i++){
+    const cx=i*11,cy=30-Math.sin(i/12*Math.PI)*22;
+    result+='<ellipse cx="'+cx+'" cy="'+(cy+(i%2?8:-8))+'" rx="14" ry="4.6" transform="rotate('+(i*8-34)+' '+cx+' '+cy+')" fill="'+(i%3?"#4c5237":"#867c51")+'" opacity=".75"/>';
+  }
+  return result+'</g>';
+}
+
+function ivyCluster(x,y,scale=1,rotation=0,variant=1){
+  return hangingVines(x,y,scale,rotation,variant) +
+    hangingVines(x+21*scale,y-5*scale,scale*.77,rotation+12,variant+2) +
+    hangingVines(x-11*scale,y+9*scale,scale*.58,rotation-17,variant+4);
+}
+
+function lampBloom(x,y,r=75,delay=0) {
+  return '<g class="lampFlicker" style="animation-delay:-'+delay+'s">'+
+    '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*1.45)+'" ry="'+r+'" fill="url(#lamplight)" opacity=".85"/>' +
+    '<circle cx="'+x+'" cy="'+y+'" r="'+(r*.15)+'" fill="#fff0ca" opacity=".24" filter="url(#soft)"/>' +
+    '</g>';
 }
 
 function vines() {
@@ -177,9 +263,9 @@ export function hero(theme) {
   silhouetteLandscape(207,23,260,130,'pine') +
   '<path d="M203 21l263-7-2 133-262-2Z" fill="none" stroke="#221a16" stroke-width="10"/>' +
   tape(250,8,92,20,-7) +
-  '<g class="photo" transform="rotate(-7 596 85)"><rect x="568" y="14" width="148" height="150" fill="#d6c0a1"/>' +
+  '<g transform="rotate(-7 596 85)"><g class="photo"><rect x="568" y="14" width="148" height="150" fill="#d6c0a1"/>' +
   silhouetteLandscape(579,25,125,113,'mountain') +
-  '<rect x="576" y="20" width="131" height="125" fill="none" stroke="#f2dfc3" stroke-width="7" opacity=".5"/></g>' +
+  '<rect x="576" y="20" width="131" height="125" fill="none" stroke="#f2dfc3" stroke-width="7" opacity=".5"/></g></g>' +
   tape(623,8,67,23,5) +
   '<circle cx="116" cy="39" r="64" fill="#cbad86" opacity=".21"/><circle class="fly" cx="110" cy="41" r="50" fill="#d4b897" opacity=".2"/>' +
   '<path d="M51 50C71 29 94 20 115 26S166 64 176 84" fill="none" stroke="#f0d6a9" opacity=".14" stroke-width="2"/>' +
@@ -189,14 +275,20 @@ export function hero(theme) {
   '<ellipse cx="741" cy="271" rx="130" ry="49" fill="#090908" opacity=".76"/>' +
   '<g transform="translate(23 70) scale(.92 .58)">' + record(774,315,124,true) + '</g>' +
   '<path class="needle" d="M837 198L811 228L773 263" stroke="#a88b67" stroke-width="7" fill="none"/>' +
+  lampBloom(804,142,107,1.1) +
+  bookStack(560,223,.72,-8,3) +
+  floatingPage(474,41,71,89,-13) +
   '<ellipse cx="800" cy="155" rx="91" ry="94" fill="url(#lamplight)" class="pulse"/>' +
   '<rect x="789" y="92" width="28" height="46" rx="8" fill="#a65b32" opacity=".85"/>' +
   '<path d="M788 96l8-12h14l8 12v41h-30Z" fill="#bd7539"/>' +
   '<path d="M791 97l9-7 10 2 6 8-5 25-15-2Z" fill="#f6bc72" class="pulse"/>' +
+  fairyLights(51, 28, 756, 20, 33, 1) +
+  fairyLights(384, 9, 440, 12, 24, 2.5) +
   vines() +
-  hangingVines(44, -14, .74, -9, 1) +
-  hangingVines(638, -18, .95, 9, 2) +
-  hangingVines(862, 14, .86, 179, 3) +
+  ivyCluster(44, -14, .74, -9, 1) +
+  ivyCluster(638, -18, .89, 9, 2) +
+  ivyCluster(862, 14, .82, 179, 3) +
+  hangingVines(478,-32,.77,-12,6) +
   '<g transform="rotate(-3 316 189)">' +
   '<text class="headline inkshift" x="70" y="218" font-size="106" textLength="562" lengthAdjust="spacingAndGlyphs" fill="#9c5c34" opacity=".5">AETHCTL</text>' +
   '<text class="headline" x="64" y="210" font-size="106" textLength="562" lengthAdjust="spacingAndGlyphs" fill="#f4dfc3">AETHCTL</text>' +
@@ -209,7 +301,7 @@ export function hero(theme) {
   '<text class="type" x="87" y="288" font-size="23" fill="#1c140e" font-weight="bold" textLength="498" lengthAdjust="spacingAndGlyphs">Ryoku core maintainer and serial ricer</text>' +
   '<path class="shine" d="M15 51L278 51" stroke="#e7b783" stroke-width="2"/>' +
   scratches(theme,17,220,365);
- return svg(theme,365,"AETHCTL. Ryoku core maintainer and serial ricer.",body);
+ return svg(theme,394,"AETHCTL. Ryoku core maintainer and serial ricer.",body);
 }
 
 let coverImageData = '';
@@ -246,18 +338,22 @@ export function listening(theme, data) {
  const body =
   '<path d="M25 12L859 17L858 276L813 282L741 276L661 285L574 278L498 283L409 279L321 286L232 279L154 284L32 278Z" fill="#100c0a"/>' +
   '<path d="M33 17L849 19L849 267L27 268Z" fill="url(#wood)"/>' +
+  bookStack(579,270,.76,5,2) +
+  floatingPage(17,164,87,129,-11) +
   '<path d="M309 20L801 28L824 61L811 241L786 274L363 272L343 242L338 83Z" fill="#120d0a" opacity=".65" filter="url(#shadow)"/>' +
   paper(340,22,490,249,'url(#paper)') +
   '<path d="M352 34L825 36" stroke="#f8e9cc" stroke-opacity=".4"/>' +
   '<rect x="351" y="34" width="456" height="220" fill="url(#paperfibres)" opacity=".7"/>' +
   '<circle cx="747" cy="210" r="73" fill="url(#stain)" opacity=".9"/>' +
   '<path d="M837 63v170M833 64v170" stroke="#3f3026" stroke-opacity=".4"/>' +
-  '<g transform="rotate(5 667 66)" class="photo"><rect x="662" y="24" width="121" height="118" fill="#ede0c9"/>' +
+  '<g transform="rotate(5 667 66)"><g class="photo"><rect x="662" y="24" width="121" height="118" fill="#ede0c9"/>' +
   '<rect x="674" y="34" width="98" height="82" fill="#a18b73"/>' +
-  '<path d="M675 108L703 68L726 87L745 55L773 106Z" fill="#403c34" opacity=".84"/></g>' +
+  '<path d="M675 108L703 68L726 87L745 55L773 106Z" fill="#403c34" opacity=".84"/></g></g>' +
   tape(706,15,72,20,13) +
-  hangingVines(38, -20, .57, -13, 1) +
-  hangingVines(858, -6, .55, 169, 3) +
+  fairyLights(335, 11, 497, 12, 16, 1.4) +
+  ivyCluster(38,-20,.53,-13,1) +
+  ivyCluster(858,-6,.56,169,3) +
+  lampBloom(793,85,65,1.8) +
   '<path d="M54 37L298 27L309 254L64 267L50 243Z" fill="#080707" opacity=".6" filter="url(#shadow)"/>' +
   '<g transform="rotate(-5 180 145)">' +
   '<rect x="65" y="38" width="236" height="226" fill="#27201b" stroke="#b29a7e" stroke-width="2"/>' +
@@ -266,13 +362,15 @@ export function listening(theme, data) {
   '<rect x="263" y="18" width="35" height="17" rx="3" fill="#b8a38c" stroke="#332e2a" stroke-width="2"/>' +
   '<path d="M269 18V10q0-11 8-11h9q9 0 9 12v9" stroke="#a49b90" fill="none" stroke-width="3"/>' +
   '<path d="M378 83l11-5M404 71l14-4" stroke="#5c422d" stroke-opacity=".35"/>' +
+  '<text x="389" y="87" class="serif" font-size="20" font-style="italic" fill="#5d3c29">listening to</text>' +
   '<text x="389" y="144" class="headline reveal" font-size="' + titleSize + '" fill="#271b16">' + escape(title) + '</text>' +
   '<path d="M390 158H760" stroke="#5e4532" stroke-width="1.5" stroke-opacity=".64"/>' +
   '<text x="391" y="196" class="serif" font-size="25" fill="#392b20">' + escape(artist) + '</text>' +
   (album ? '<text x="392" y="234" class="serif" font-size="20" font-style="italic" fill="#674830">' + escape(album) + '</text>' : '') +
   '<path d="M375 252L782 248" stroke="#775f49" stroke-opacity=".25"/>' +
-  scratches(theme,83,165,290);
- return svg(theme,290, title+" by "+artist+(album?" ("+album+")":""),body);
+  ivoryFloral(694,299) +
+  scratches(theme,83,205,336);
+ return svg(theme,336, 'listening to '+title+" by "+artist+(album?" ("+album+")":""),body);
 }
 
 function projectScene(theme,index) {
@@ -319,6 +417,9 @@ export function project(theme, index) {
   '<path d="M22 6L854 8L855 83L809 88L735 83L658 91L573 84L499 89L424 83L352 91L266 84L193 89L113 82L26 89Z" fill="url(#paperfibres)" opacity=".7"/>' +
   '<path d="M601 4L850 7L850 89L591 91Z" fill="#806149" opacity=".34"/>' +
   projectScene(theme,index) +
+  (index === 2 ? bookStack(699,18,.35,-12,3) : '') +
+  (index === 3 ? hangingVines(817,-37,.42,174,4) : '') +
+  (index === 4 ? lampBloom(786,33,45,2) : '') +
   '<path d="M552 0L584 91L605 90L573 0Z" fill="#aa7854" opacity=".18"/>' +
   '<g transform="rotate('+([-8,5,-3,7,-5][index])+' 84 47)">' +
   '<path d="M44 13L125 11L130 79L49 83L42 70Z" fill="#090805" opacity=".55" filter="url(#shadow)"/>' +
