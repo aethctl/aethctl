@@ -1,12 +1,19 @@
-name: Render listening sleeve
+name: Render listening artwork
+
 on:
   push:
     branches: [listening-status]
     paths:
       - profile/now.json
   workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: listening-artwork
+  cancel-in-progress: false
+
 jobs:
   render:
     if: github.ref_name == 'listening-status'
@@ -16,12 +23,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node profile/render-listening.mjs
-      - name: Commit artwork
+      - run: node profile/build.mjs --listening-only
+      - name: Commit updated artwork
         run: |
           git add profile/listening-dark.svg profile/listening-light.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: render listening sleeve"
+          git commit -m "chore: render listening artwork"
+          git pull --rebase
           git push
