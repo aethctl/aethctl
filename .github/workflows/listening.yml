@@ -1,9 +1,14 @@
-name: Render listening artwork
+name: Render profile artwork
 
 on:
   push:
-    branches: [listening-status]
+    branches:
+      - feature/grunge-vinyl-profile
+      - listening-status
     paths:
+      - profile/artwork.mjs
+      - profile/build.mjs
+      - profile/wiped-out-cover.png
       - profile/now.json
   workflow_dispatch:
 
@@ -11,25 +16,24 @@ permissions:
   contents: write
 
 concurrency:
-  group: listening-artwork
+  group: profile-artwork-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   render:
-    if: github.ref_name == 'listening-status'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node profile/build.mjs --listening-only
-      - name: Commit updated artwork
+      - run: node profile/build.mjs
+      - name: Commit rendered artwork
         run: |
-          git add profile/listening-dark.svg profile/listening-light.svg
+          git add profile/*.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: render listening artwork"
+          git commit -m "chore: render updated profile artwork"
           git pull --rebase
           git push

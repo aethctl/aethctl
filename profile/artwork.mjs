@@ -77,21 +77,21 @@ function svg(theme, height, title, body) {
     '<clipPath id="canvas"><rect x="0" y="0" width="880" height="' + height + '"/></clipPath>' +
     '</defs><style>' +
     'text{font-family:Georgia,"Times New Roman",serif}.headline{font-family:Impact,"Arial Narrow",Arial,sans-serif;font-weight:900}.serif{font-family:Georgia,"Times New Roman",serif}.type{font-family:"Courier New",monospace}' +
-    '.spindle{transform-box:fill-box;transform-origin:center;animation:spindle 8s linear infinite}' +
-    '.needle{transform-box:fill-box;transform-origin:87% 15%;animation:needle 8s cubic-bezier(.45,.03,.4,.98) infinite}' +
-    '.pulse{animation:pulse 4s ease-in-out infinite}.fly{animation:fly 8s ease-in-out infinite}' +
-    '.inkshift{animation:inkshift 6.4s steps(1,end) infinite}' +
-    '.reveal{animation:reveal 9s cubic-bezier(.23,.84,.22,1) infinite}' +
-    '.leaf{transform-box:fill-box;transform-origin:50% 10%;animation:sway 4s ease-in-out infinite}' +
-    '.photo{animation:photo 12s ease-in-out infinite}' +
-    '.shine{animation:shine 7s cubic-bezier(.22,.8,.2,1) infinite}' +
+    '.spindle{transform-box:fill-box;transform-origin:center;animation:spindle 4.6s linear infinite}' +
+    '.needle{transform-box:fill-box;transform-origin:87% 15%;animation:needle 5.2s cubic-bezier(.45,.03,.4,.98) infinite}' +
+    '.pulse{animation:pulse 2.5s ease-in-out infinite}.fly{animation:fly 4.3s ease-in-out infinite}' +
+    '.inkshift{animation:inkshift 4.1s steps(1,end) infinite}' +
+    '.reveal{animation:reveal 5.5s cubic-bezier(.23,.84,.22,1) infinite}' +
+    '.leaf{transform-box:fill-box;transform-origin:50% 10%;animation:sway 2.7s ease-in-out infinite}' +
+    '.photo{animation:photo 6.3s ease-in-out infinite}' +
+    '.shine{animation:shine 4.5s cubic-bezier(.22,.8,.2,1) infinite}' +
     '@keyframes spindle{to{transform:rotate(360deg)}}' +
     '@keyframes needle{0%,14%,81%,100%{transform:rotate(-12deg)}25%,72%{transform:rotate(3deg)}}' +
     '@keyframes pulse{0%,100%{opacity:.62}50%{opacity:1}}' +
-    '@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}' +
+    '@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}' +
     '@keyframes inkshift{0%,82%,92%,100%{transform:none}84%{transform:translate(4px,-2px)}86%{transform:translate(-3px,1px)}89%{transform:translate(2px,0)}}' +
     '@keyframes reveal{0%,6%,100%{opacity:.35;transform:translateY(8px)}18%,90%{opacity:1;transform:translateY(0)}}' +
-    '@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}' +
+    '@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(13deg)}}' +
     '@keyframes photo{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(3px) rotate(1deg)}}' +
     '@keyframes shine{0%,15%,100%{opacity:0;transform:translateX(-250px)}34%,48%{opacity:.35}80%{opacity:0;transform:translateX(850px)}}' +
     '@media(prefers-reduced-motion:reduce){*{animation:none!important}}' +
@@ -143,6 +143,22 @@ function silhouetteLandscape(x,y,w,h,kind='pine') {
   return trees;
 }
 
+function hangingVines(x, y, scale, angle, variant = 0) {
+  const leafColors = ["#343e2d", "#52633f", "#6f7849", "#283222", "#8b8555"];
+  let leaves = '<g class="leaf" transform="translate(' + x + ' ' + y + ') scale(' + scale + ') rotate(' + angle + ')">' +
+    '<path d="M2 -12C-14 39 30 64 13 102S-7 146 24 188S13 242 33 286" fill="none" stroke="#666a43" stroke-width="3.5"/>';
+  for (let i = 0; i < 22; i++) {
+    const ly = 13 + i * 12.5;
+    const lx = 10 + Math.sin(i * 1.65 + variant) * 15;
+    const size = 10 + (i % 4) * 1.9;
+    leaves += '<path d="M' + lx + ' ' + ly +
+      'q' + (i % 2 ? 18 : -20) + ' -' + size + ' ' + (i % 2 ? 22 : -25) + ' ' + (size * .2) +
+      'q' + (i % 2 ? -17 : 17) + ' ' + size + ' ' + (i % 2 ? -22 : 25) + ' ' + (-size * .2) +
+      '" fill="' + leafColors[(i + variant) % leafColors.length] + '" opacity=".92"/>';
+  }
+  return leaves + '</g>';
+}
+
 function vines() {
   let result='<g class="leaf"><path d="M20 0C-3 69 85 119 37 192S82 257 48 313" stroke="#62613b" stroke-width="3" fill="none"/>';
   for(let i=0;i<16;i++){
@@ -178,21 +194,35 @@ export function hero(theme) {
   '<path d="M788 96l8-12h14l8 12v41h-30Z" fill="#bd7539"/>' +
   '<path d="M791 97l9-7 10 2 6 8-5 25-15-2Z" fill="#f6bc72" class="pulse"/>' +
   vines() +
+  hangingVines(44, -14, .74, -9, 1) +
+  hangingVines(638, -18, .95, 9, 2) +
+  hangingVines(862, 14, .86, 179, 3) +
   '<g transform="rotate(-3 316 189)">' +
   '<text class="headline inkshift" x="70" y="218" font-size="106" textLength="562" lengthAdjust="spacingAndGlyphs" fill="#9c5c34" opacity=".5">AETHCTL</text>' +
   '<text class="headline" x="64" y="210" font-size="106" textLength="562" lengthAdjust="spacingAndGlyphs" fill="#f4dfc3">AETHCTL</text>' +
   '<path d="M66 221l460-23M101 228l414-17" stroke="#c7a783" stroke-width="1.3" opacity=".65"/></g>' +
-  '<path d="M56 252L592 248L618 286L601 305L565 298L524 302L464 297L409 302L331 295L253 304L162 297L81 305L62 288Z" fill="#0b0908" opacity=".55" filter="url(#shadow)"/>' +
-  paper(54,250,554,62,'url(#paper)') +
-  '<path d="M66 260L611 259" stroke="#f1e3d0" stroke-opacity=".5"/>' +
-  '<text class="type" x="83" y="292" font-size="22" fill="#2b211b">Ryoku core maintainer and serial ricer</text>' +
-  tape(39,257,61,21,-14) +
+  '<path d="M55 251L612 246L626 296L597 319L560 311L523 315L467 312L404 318L328 311L249 318L165 313L77 319L56 293Z" fill="#070604" opacity=".82" filter="url(#shadow)"/>' +
+  '<path d="M57 248L615 248L612 307L589 315L545 311L508 315L440 311L376 318L306 313L230 315L154 310L82 316L58 295Z" fill="#e4cfac"/>' +
+  '<path d="M61 256L609 255L609 303L586 311L540 307L506 311L443 309L376 314L302 309L226 310L154 306L83 312L62 293Z" fill="url(#paperfibres)" opacity=".75"/>' +
+  '<path d="M71 255L600 254M77 304L579 307" stroke="#674731" opacity=".21" stroke-width="1.2"/>' +
+  tape(43,252,59,20,-13) +
+  '<text class="type" x="87" y="288" font-size="23" fill="#1c140e" font-weight="bold" textLength="498" lengthAdjust="spacingAndGlyphs">Ryoku core maintainer and serial ricer</text>' +
   '<path class="shine" d="M15 51L278 51" stroke="#e7b783" stroke-width="2"/>' +
   scratches(theme,17,220,365);
  return svg(theme,365,"AETHCTL. Ryoku core maintainer and serial ricer.",body);
 }
 
+let coverImageData = '';
+
+export function setCoverImageData(base64) {
+  coverImageData = base64;
+}
+
 function albumArt() {
+ if (coverImageData) {
+   return '<image x="72" y="41" width="226" height="220" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,' + coverImageData + '"/>';
+ }
+
  let sea='';
  for(let i=0;i<6;i++)sea+='<path d="M95 '+(140+i*12)+'q20-8 40 0t40 0t40 0t40 0" fill="none" stroke="#e8d8bd" stroke-width="'+(i===0?3:2)+'"/>';
  return '<rect x="67" y="48" width="229" height="204" fill="#171412"/>' +
@@ -226,6 +256,8 @@ export function listening(theme, data) {
   '<rect x="674" y="34" width="98" height="82" fill="#a18b73"/>' +
   '<path d="M675 108L703 68L726 87L745 55L773 106Z" fill="#403c34" opacity=".84"/></g>' +
   tape(706,15,72,20,13) +
+  hangingVines(38, -20, .57, -13, 1) +
+  hangingVines(858, -6, .55, 169, 3) +
   '<path d="M54 37L298 27L309 254L64 267L50 243Z" fill="#080707" opacity=".6" filter="url(#shadow)"/>' +
   '<g transform="rotate(-5 180 145)">' +
   '<rect x="65" y="38" width="236" height="226" fill="#27201b" stroke="#b29a7e" stroke-width="2"/>' +
