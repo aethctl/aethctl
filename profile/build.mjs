@@ -1,21 +1,19 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { cover, listening, project, PROJECTS } from "./artwork.mjs";
+import { hero, listening, project, PROJECTS } from "./artwork.mjs";
 
-const root = new URL("./", import.meta.url);
-let now = { status: "idle" };
+const dir = new URL("./", import.meta.url);
+const listeningOnly = process.argv.includes("--listening-only");
+let state = { status: "idle" };
 try {
-  now = JSON.parse(readFileSync(new URL("now.json", root), "utf8"));
+  state = JSON.parse(readFileSync(new URL("now.json", dir), "utf8"));
 } catch {
-  // A missing or invalid status falls back to an empty record.
+  state = { status: "idle" };
 }
-
-const onlyListening = process.argv.includes("--listening-only");
-
 for (const theme of ["dark", "light"]) {
-  writeFileSync(new URL("listening-" + theme + ".svg", root), listening(theme, now));
-  if (onlyListening) continue;
-  writeFileSync(new URL("cover-" + theme + ".svg", root), cover(theme));
+  writeFileSync(new URL("listening-" + theme + ".svg", dir), listening(theme, state));
+  if (listeningOnly) continue;
+  writeFileSync(new URL("cover-" + theme + ".svg", dir), hero(theme));
   PROJECTS.forEach((_, index) => {
-    writeFileSync(new URL("press-" + (index + 1) + "-" + theme + ".svg", root), project(theme, index));
+    writeFileSync(new URL("press-" + (index + 1) + "-" + theme + ".svg", dir), project(theme, index));
   });
 }

@@ -46,7 +46,7 @@ function playerData(name) {
     const rawStatus = run("playerctl", ["--player", name, "status"]);
     if (rawStatus !== "Playing" && rawStatus !== "Paused") return null;
 
-    const [title, artist, trackId] = run("playerctl", [
+    const [title, artist, album, trackId] = run("playerctl", [
       "--player", name, "metadata", "--format",
       "{{title}}\u001f{{artist}}\u001f{{mpris:trackid}}"
     ]).split("\u001f");
@@ -63,6 +63,7 @@ function playerData(name) {
       status: rawStatus.toLowerCase(),
       title: trim(title),
       artist: trim(artist),
+      album: trim(album),
       source: kind === "valen" ? "Valen" : "Spotify",
       ...(provider ? { provider } : {})
     };
@@ -86,7 +87,7 @@ function snapshot() {
 }
 
 function sameState(a, b) {
-  return ["status", "title", "artist", "source", "provider"]
+  return ["status", "title", "artist", "album", "source", "provider"]
     .every(key => (a[key] ?? "") === (b[key] ?? ""));
 }
 
