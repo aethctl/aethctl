@@ -500,3 +500,51 @@ export function project(theme, index) {
 
   return svg(theme, 174, p.name + " GitHub repository", body);
 }
+
+
+export function starsAndForks(theme, data) {
+  const c = THEMES[theme];
+  const number = (value) => Number.isSafeInteger(value) && value >= 0
+    ? value.toLocaleString("en-GB")
+    : "···";
+  const starTotal = number(data?.stars);
+  const forkTotal = number(data?.forks);
+
+  const body =
+    '<path d="M7 4L875 4L876 250L831 255L744 250L656 255L558 249L469 255L374 250L285 256L195 250L104 255L7 249Z" fill="#100c0a"/>' +
+    '<path d="M20 10L866 9L860 239L818 246L728 241L643 247L550 242L470 247L389 242L297 248L205 243L112 248L21 243Z" fill="url(#inkfall)"/>' +
+    '<path d="M20 10L866 9L860 239L818 246L728 241L643 247L550 242L470 247L389 242L297 248L205 243L112 248L21 243Z" fill="url(#paperfibres)" opacity=".85"/>' +
+    lampBloom(757,92,112,1.8) +
+    floatingPage(734,24,95,127,9) +
+    bookStack(626,204,.45,-7,5) +
+    ivyCluster(851,-31,.50,174,3) +
+    ivyCluster(31,-26,.42,-17,2) +
+    fairyLights(34,11,784,17,17,2.6) +
+    '<path d="M52 20L808 22L821 44L815 98L789 106L725 100L641 108L549 102L464 108L362 102L264 106L168 101L62 107L48 91Z" fill="#080605" opacity=".75" filter="url(#shadow)"/>' +
+    '<path d="M52 19L808 21L819 43L812 96L788 102L727 98L641 104L550 100L464 104L363 100L265 102L169 98L62 104L50 89Z" fill="url(#paper)"/>' +
+    '<text x="76" y="58" class="serif" font-size="25" font-weight="700" fill="#281b15">Total stars and forks from projects</text>' +
+    '<text x="77" y="85" class="serif" font-size="25" font-weight="700" fill="#281b15">I have made and maintain</text>' +
+    tape(47,15,73,22,-8) +
+    '<g transform="rotate(-2 254 182)">' +
+    '<rect x="62" y="120" width="340" height="115" fill="#e2c5a1" opacity=".19" filter="url(#shadow)"/>' +
+    '<path d="M54 113L405 116L402 226L58 228L55 211Z" fill="#241916" stroke="#bd9d7e" stroke-width="1.2"/>' +
+    '<path d="M66 123L388 125M67 214L391 215" stroke="#a87d5c" stroke-opacity=".4"/>' +
+    '<path class="pulse" d="M112 141l10 27 28 1-22 18 8 27-24-16-24 16 8-27-22-18 28-1Z" fill="#deb887" stroke="#f9e2bb" stroke-width="2"/>' +
+    '<text x="168" y="188" class="headline reveal" font-size="59" fill="#f3ddc0">' + escape(starTotal) + '</text>' +
+    '<text x="170" y="213" class="type" font-size="16" fill="#c4a17d">stars</text>' +
+    '</g>' +
+    '<g transform="rotate(2 638 178)">' +
+    '<rect x="444" y="120" width="342" height="115" fill="#e2c5a1" opacity=".19" filter="url(#shadow)"/>' +
+    '<path d="M444 113L788 115L783 227L445 227L441 208Z" fill="#2e211a" stroke="#bd9d7e" stroke-width="1.2"/>' +
+    '<path d="M455 124L773 125M455 214L776 216" stroke="#a87d5c" stroke-opacity=".4"/>' +
+    '<path d="M493 157v39m0-39q0-12 15-12h18m-33 51q0 13 19 13h15" stroke="#e7c39a" stroke-width="5.2" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="493" cy="152" r="6" fill="#e7c39a"/><circle cx="527" cy="145" r="6" fill="#e7c39a"/><circle cx="527" cy="209" r="6" fill="#e7c39a"/>' +
+    '<text x="556" y="189" class="headline reveal" font-size="59" fill="#f3ddc0">' + escape(forkTotal) + '</text>' +
+    '<text x="559" y="213" class="type" font-size="16" fill="#c4a17d">forks</text>' +
+    '</g>' +
+    scratches(theme,296,210,255);
+  return svg(theme,255,
+    "Total stars and forks from projects I have made and maintain. " +
+    starTotal + " stars, " + forkTotal + " forks.",
+    body);
+}
