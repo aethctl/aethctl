@@ -570,3 +570,65 @@ export function starsAndForks(theme, data) {
     starTotal + " stars, " + forkTotal + " forks.",
     body);
 }
+
+
+export function footerBanner(theme, kind) {
+  if (kind !== "ryoku" && kind !== "discord") {
+    throw new Error("Unknown footer banner: " + kind);
+  }
+
+  const c = THEMES[theme];
+  const isDiscord = kind === "discord";
+  const heading = isDiscord ? "DISCORD" : "RYOKU";
+  const label = isDiscord ? "Ryoku on NixOS server" : "The Ryoku project";
+  const leftMark = isDiscord
+    ? '<g transform="rotate(-6 107 113)">' +
+        '<path d="M24 30L190 22L193 184L34 189L19 164Z" fill="#dcc4a1" stroke="#b29578" stroke-width="2"/>' +
+        '<path d="M47 76Q107 54 164 77L177 145Q150 170 110 164Q67 174 44 146Z" fill="#29201b"/>' +
+        '<path d="M59 76L45 59M146 74L159 58" stroke="#29201b" stroke-width="9"/>' +
+        '<ellipse cx="84" cy="115" rx="9" ry="13" fill="#e9d2ac"/>' +
+        '<ellipse cx="128" cy="115" rx="9" ry="13" fill="#e9d2ac"/>' +
+        '<path d="M76 143Q108 158 139 141" fill="none" stroke="#e9d2ac" stroke-width="5"/>' +
+      '</g>' + tape(75,16,88,21,7)
+    : projectMark(1);
+
+  const backdrop =
+    '<path d="M10 10L861 5L875 209L824 218L737 214L651 222L562 214L474 223L386 213L299 222L198 212L115 222L8 215Z" fill="#080706" opacity=".84" filter="url(#shadow)"/>' +
+    '<path d="M7 5L867 4L872 199L844 215L774 208L707 217L610 210L518 216L420 207L322 215L225 209L139 215L10 210Z" fill="url(#inkfall)"/>' +
+    '<path d="M7 5L867 4L872 199L844 215L774 208L707 217L610 210L518 216L420 207L322 215L225 209L139 215L10 210Z" fill="url(#paperfibres)" opacity=".9"/>' +
+    '<path d="M193 17L852 16L856 190L787 201L719 194L646 201L573 195L497 200L419 195L344 201L267 194L199 198Z" fill="#17100e" opacity=".6"/>' +
+    '<path d="M222 22L838 20L831 182L797 189L727 184L646 191L578 183L505 188L430 181L352 188L271 179L220 188Z" fill="#281c16"/>' +
+    '<path d="M231 29L812 27" fill="none" stroke="#c19b77" stroke-opacity=".22" stroke-width="2"/>' +
+    '<path d="M320 15L440 4L495 37L402 43Z" fill="#8f5132" opacity=".33"/>' +
+    '<path d="M616 170L846 155L864 214L652 220Z" fill="#aa7950" opacity=".25"/>' +
+    '<circle cx="802" cy="79" r="80" fill="url(#stain)" opacity=".6"/>';
+
+  const atmosphere =
+    lampBloom(58,75,80,2.1) +
+    lampBloom(801,81,64,.8) +
+    bookStack(697,157,.42,-6,3) +
+    floatingPage(687,25,74,116,9) +
+    ivyCluster(37,-30,.56,-12,1) +
+    ivyCluster(854,-19,.49,172,3) +
+    hangingVines(552,-37,.42,-9,6) +
+    fairyLights(25,11,826,15,18,1.9) +
+    tape(390,6,118,18,7) +
+    tape(752,172,76,21,-8);
+
+  const titleText =
+    '<g class="reveal">' +
+      '<text x="236" y="139" class="' + (isDiscord ? 'serif' : 'headline') +
+      '" font-weight="700" font-size="' + (isDiscord ? '107' : '120') +
+      '" fill="#dfc3a0" textLength="546" lengthAdjust="spacingAndGlyphs">' +
+      heading + '</text>' +
+    '</g>' +
+    (isDiscord
+      ? '<path d="M235 151L792 148" stroke="#ba8157" stroke-width="2.7" opacity=".84"/>' +
+        '<path d="M250 165L754 164L773 200L728 204L657 198L578 204L501 201L413 204L313 200L252 202Z" fill="#d8b58e" stroke="#815f47" stroke-width="1.2"/>' +
+        '<text x="272" y="191" class="serif" font-size="30" font-style="italic" fill="#241912" textLength="460" lengthAdjust="spacingAndGlyphs">Ryoku on NixOS server</text>'
+      : '<path d="M239 157L773 153" stroke="#c28859" opacity=".7" stroke-width="3"/>');
+
+  return svg(theme,230,isDiscord ? "Join the Ryoku on NixOS Discord server" : "Visit Ryoku", 
+    backdrop + atmosphere + leftMark + titleText +
+    scratches(theme,kind === "ryoku" ? 391 : 721,180,230));
+}
