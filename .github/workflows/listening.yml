@@ -9,6 +9,7 @@ on:
       - profile/artwork.mjs
       - profile/build.mjs
       - profile/wiped-out-cover.png
+      - profile/ryoku-logo.png
       - profile/now.json
   workflow_dispatch:
 

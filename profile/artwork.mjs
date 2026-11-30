@@ -301,7 +301,7 @@ export function hero(theme) {
   '<text class="type" x="87" y="288" font-size="23" fill="#1c140e" font-weight="bold" textLength="498" lengthAdjust="spacingAndGlyphs">Ryoku core maintainer and serial ricer</text>' +
   '<path class="shine" d="M15 51L278 51" stroke="#e7b783" stroke-width="2"/>' +
   scratches(theme,17,220,365);
- return svg(theme,394,"AETHCTL. Ryoku core maintainer and serial ricer.",body);
+ return svg(theme,358,"AETHCTL. Ryoku core maintainer and serial ricer.",body);
 }
 
 let coverImageData = '';
@@ -368,9 +368,9 @@ export function listening(theme, data) {
   '<text x="391" y="196" class="serif" font-size="25" fill="#392b20">' + escape(artist) + '</text>' +
   (album ? '<text x="392" y="234" class="serif" font-size="20" font-style="italic" fill="#674830">' + escape(album) + '</text>' : '') +
   '<path d="M375 252L782 248" stroke="#775f49" stroke-opacity=".25"/>' +
-  ivoryFloral(694,299) +
+  ivoryFloral(694,264) +
   scratches(theme,83,205,336);
- return svg(theme,336, 'listening to '+title+" by "+artist+(album?" ("+album+")":""),body);
+ return svg(theme,294, 'listening to '+title+" by "+artist+(album?" ("+album+")":""),body);
 }
 
 function projectScene(theme,index) {
@@ -404,29 +404,99 @@ function projectScene(theme,index) {
   Array.from({length:6},(_,i)=>'<rect x="814" y="'+(6+i*16)+'" width="5" height="8" fill="#d8bc9b" opacity=".85"/>').join('');
 }
 
+
+let ryokuLogoData = "";
+
+export function setRyokuLogoData(base64) {
+  ryokuLogoData = String(base64 || "");
+}
+
+function projectMark(index) {
+  if (index < 4 && !ryokuLogoData) {
+    throw new Error("Ryoku logo must be loaded before rendering project artwork");
+  }
+  const back = '<g transform="rotate(' + [-5,3,-3,5,-4][index] + ' 102 86)">' +
+    '<path d="M25 24L170 20L180 143L35 151L27 132Z" fill="#090706" opacity=".66" filter="url(#shadow)"/>' +
+    '<path d="M24 20L164 24L171 143L34 146L25 124Z" fill="#aa8668"/>' +
+    '<path d="M35 28L160 31L161 133L43 137Z" fill="#211d1c" stroke="#e1c5a6" stroke-opacity=".48" stroke-width="2"/>';
+  const icon = index < 4
+    ? '<image x="48" y="42" width="106" height="91" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,' + ryokuLogoData + '"/>'
+    : '<path d="M65 57q10-27 38-23 35 4 23 32-5 11-22 21l-2 13" fill="none" stroke="#eee0c6" stroke-width="9" stroke-linecap="round"/>' +
+      '<circle cx="101" cy="115" r="5.5" fill="#d0aa88"/>';
+  return back + icon + '</g>' + tape(38,14,77,22,-10);
+}
+
+function projectAtmosphere(theme, index) {
+  const c = THEMES[theme];
+  const book = (x,y,size,rot,seed) => bookStack(x,y,size,rot,seed);
+  const plant = (x,y,size,rot,seed) => ivyCluster(x,y,size,rot,seed);
+  const lantern = (x,y,r,delay) => lampBloom(x,y,r,delay);
+  const scraps =
+    '<path d="M545 11L828 8L842 142L805 148L767 141L730 148L681 143L640 150L589 144L561 149Z" fill="#160f0d" opacity=".47" filter="url(#shadow)"/>' +
+    '<path d="M569 10L839 15L834 146L808 150L776 144L738 152L694 145L658 151L618 144L568 148Z" fill="#ceb38e" opacity=".28"/>' +
+    '<path d="M569 10L839 15L834 146L808 150L776 144L738 152L694 145L658 151L618 144L568 148Z" fill="url(#paperfibres)" opacity=".72"/>';
+  const scenes = [
+    () => silhouetteLandscape(600,29,245,121,"mountain") +
+      '<path d="M591 22L851 27L847 147L602 145Z" stroke="#ead8be" stroke-opacity=".57" stroke-width="7" fill="none"/>' +
+      floatingPage(564,14,92,95,-11) +
+      book(655,85,.53,-7,2) +
+      plant(860,-28,.54,176,2) +
+      fairyLights(554,4,305,10,17,2) +
+      lantern(785,84,76,1),
+    () => floatingPage(579,14,109,125,-8) +
+      floatingPage(692,11,93,103,7) +
+      book(614,86,.65,-7,4) +
+      plant(856,-27,.56,173,6) +
+      fairyLights(549,4,306,11,19,4) +
+      lantern(759,87,88,3),
+    () => floatingPage(571,15,94,131,-9) +
+      floatingPage(665,21,92,98,5) +
+      book(647,83,.57,-12,5) +
+      plant(850,-30,.47,178,2) +
+      fairyLights(588,4,264,8,14,1) +
+      lantern(774,82,61,2),
+    () => floatingPage(572,17,119,114,7) +
+      '<path d="M677 65L847 23L860 137L705 146Z" fill="#a78866" opacity=".34"/>' +
+      book(632,89,.60,-5,6) +
+      plant(858,-31,.65,171,4) +
+      fairyLights(549,6,301,10,14,6) +
+      lantern(774,83,82,1),
+    () => floatingPage(581,17,106,119,-12) +
+      '<path d="M695 28L836 17L833 149L705 150Z" fill="#47382e" opacity=".68"/>' +
+      '<circle cx="784" cy="74" r="38" fill="#ddc9ab" opacity=".20"/>' +
+      book(645,91,.56,-10,7) +
+      plant(863,-26,.47,175,6) +
+      fairyLights(568,3,279,9,15,3) +
+      lantern(779,81,72,4)
+  ];
+  return scraps + scenes[index]() +
+    '<path d="M572 14L823 11" stroke="#f7ddaf" stroke-opacity=".17" stroke-width="1"/>' +
+    '<path d="M625 145L843 149" stroke="#1b1210" stroke-opacity=".35" stroke-width="2"/>';
+}
+
+
 export function project(theme, index) {
- const c = THEMES[theme], p = PROJECTS[index];
- if (!p) throw new Error("Unknown project index "+index);
- const palette = ["#2a1d18","#392319","#282222","#433027","#241d1c"];
- const bg = palette[index];
- const stamp = ['#d0b18f','#c6a27b','#bda68b','#d1b394','#bea588'][index];
- const titleSize = p.name.length > 13 ? 41 : p.name.length > 9 ? 45 : 53;
- const body =
-  '<path d="M25 11L858 7L858 86L806 93L729 88L665 94L581 88L497 95L421 88L353 93L281 89L207 94L119 88L31 92Z" fill="#080706" opacity=".68" filter="url(#shadow)"/>' +
-  '<path d="M22 6L854 8L855 83L809 88L735 83L658 91L573 84L499 89L424 83L352 91L266 84L193 89L113 82L26 89Z" fill="'+bg+'"/>' +
-  '<path d="M22 6L854 8L855 83L809 88L735 83L658 91L573 84L499 89L424 83L352 91L266 84L193 89L113 82L26 89Z" fill="url(#paperfibres)" opacity=".7"/>' +
-  '<path d="M601 4L850 7L850 89L591 91Z" fill="#806149" opacity=".34"/>' +
-  projectScene(theme,index) +
-  (index === 2 ? bookStack(699,18,.35,-12,3) : '') +
-  (index === 3 ? hangingVines(817,-37,.42,174,4) : '') +
-  (index === 4 ? lampBloom(786,33,45,2) : '') +
-  '<path d="M552 0L584 91L605 90L573 0Z" fill="#aa7854" opacity=".18"/>' +
-  '<g transform="rotate('+([-8,5,-3,7,-5][index])+' 84 47)">' +
-  '<path d="M44 13L125 11L130 79L49 83L42 70Z" fill="#090805" opacity=".55" filter="url(#shadow)"/>' +
-  '<path d="M42 11L123 13L127 78L45 82L43 67Z" fill="'+stamp+'"/>' +
-  '<text x="82" y="60" text-anchor="middle" class="serif" font-size="38" font-style="italic" fill="#342219">0'+(index+1)+'</text></g>' +
-  '<g class="reveal"><text x="166" y="64" font-size="'+titleSize+'" class="serif" font-weight="700" fill="#ecd7b7">' + escape(p.name) + '</text></g>' +
-  tape(750,4,65,17,index%2?-7:8) +
-  scratches(theme,130+index*49,90,102);
- return svg(theme,102,p.name+" GitHub repository",body);
+  const c = THEMES[theme];
+  const p = PROJECTS[index];
+  if (!p) throw new Error("Unknown project index " + index);
+
+  const tones = ["#31241e", "#281e1b", "#302826", "#3b281f", "#241e1c"];
+  const themeBack = tones[index];
+
+  const body =
+    '<path d="M7 2L872 0L874 169L812 173L727 168L635 174L555 169L465 173L385 168L299 174L197 169L101 174L8 169Z" fill="#090706" opacity=".7" filter="url(#shadow)"/>' +
+    '<path d="M4 0L876 1L875 167L828 171L747 168L661 173L574 168L493 173L413 168L322 172L239 167L145 173L58 169L5 172Z" fill="' + themeBack + '"/>' +
+    '<path d="M4 0L876 1L875 167L828 171L747 168L661 173L574 168L493 173L413 168L322 172L239 167L145 173L58 169L5 172Z" fill="url(#paperfibres)" opacity=".7"/>' +
+    '<path d="M6 2H872" stroke="#c8ac8d" stroke-opacity=".21" stroke-width="1"/>' +
+    '<path d="M178 40L624 30L643 136L603 143L519 137L442 142L370 137L292 145L195 140L175 126Z" fill="#120b09" opacity=".83" filter="url(#shadow)"/>' +
+    '<path d="M177 39L625 30L635 132L593 138L511 132L434 138L360 133L280 141L192 136L180 126Z" fill="#281b16" opacity=".90"/>' +
+    '<path d="M188 51L606 46" stroke="#d9af82" stroke-opacity=".24" stroke-width="1.2"/>' +
+    '<path d="M191 129L596 129" stroke="#ae8060" stroke-opacity=".2" stroke-width="1.2"/>' +
+    projectAtmosphere(theme, index) +
+    projectMark(index) +
+    '<g class="reveal"><text x="199" y="108" class="serif" font-weight="700" font-size="43" fill="#f0dcc0">' + escape(p.name) + '</text></g>' +
+    '<path d="M200 120L' + (index === 0 ? 534 : 477) + ' 119" stroke="#d6b78f" opacity=".43" stroke-width="1.5"/>' +
+    scratches(theme, 130 + index*49, 185, 174);
+
+  return svg(theme, 174, p.name + " GitHub repository", body);
 }

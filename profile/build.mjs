@@ -1,8 +1,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { hero, listening, project, PROJECTS, setCoverImageData } from "./artwork.mjs";
+import { hero, listening, project, PROJECTS, setCoverImageData, setRyokuLogoData } from "./artwork.mjs";
 
 const dir = new URL("./", import.meta.url);
 setCoverImageData(readFileSync(new URL("wiped-out-cover.png", dir)).toString("base64"));
+setRyokuLogoData(readFileSync(new URL("ryoku-logo.png", dir)).toString("base64"));
 const listeningOnly = process.argv.includes("--listening-only");
 let state = { status: "idle" };
 try {
