@@ -301,7 +301,7 @@ export function hero(theme) {
   '<text class="type" x="87" y="288" font-size="23" fill="#1c140e" font-weight="bold" textLength="498" lengthAdjust="spacingAndGlyphs">Ryoku core maintainer and serial ricer</text>' +
   '<path class="shine" d="M15 51L278 51" stroke="#e7b783" stroke-width="2"/>' +
   scratches(theme,17,220,365);
- return svg(theme,358,"AETHCTL. Ryoku core maintainer and serial ricer.",body);
+ return svg(theme,344,"AETHCTL. Ryoku core maintainer and serial ricer.",body);
 }
 
 let coverImageData = '';
@@ -469,7 +469,18 @@ function projectAtmosphere(theme, index) {
       fairyLights(568,3,279,9,15,3) +
       lantern(779,81,72,4)
   ];
-  return scraps + scenes[index]() +
+  const textures =
+    '<path d="M544 13L848 9L853 47L827 52L810 46L766 57L712 48L654 58L583 46L547 51Z" fill="#130d0a" opacity=".42" filter="url(#shadow)"/>' +
+    '<path d="M566 10L845 12L845 50L810 51L767 58L713 50L655 60L590 49L565 54Z" fill="#ead0a7" opacity=".10"/>' +
+    floatingPage(711 + (index % 3)*17,14 + (index % 2)*5,76 + (index % 2)*12,87 + (index % 3)*7,[-9,8,-5,10,-7][index]) +
+    bookStack(583 + (index%3)*18,103 + (index%2)*7,.32 + (index%2)*.03,[-7,-4,6,-8,4][index],index+2) +
+    ivyCluster(568 + index*5,-28,.29 + (index%2)*.04,-10,index+5) +
+    ivyCluster(839,-26,.30 + (index%3)*.035,175,index+6) +
+    fairyLights(488,3,335,10,16,index*1.4) +
+    lampBloom(712,83,52,index+.3) +
+    '<path d="M578 156L627 151L669 158L732 154L791 162L842 155" stroke="#b58f6d" stroke-width="2.5" stroke-opacity=".19" fill="none"/>';
+
+  return scraps + scenes[index]() + textures +
     '<path d="M572 14L823 11" stroke="#f7ddaf" stroke-opacity=".17" stroke-width="1"/>' +
     '<path d="M625 145L843 149" stroke="#1b1210" stroke-opacity=".35" stroke-width="2"/>';
 }
@@ -514,17 +525,27 @@ export function starsAndForks(theme, data) {
     '<path d="M7 4L875 4L876 250L831 255L744 250L656 255L558 249L469 255L374 250L285 256L195 250L104 255L7 249Z" fill="#100c0a"/>' +
     '<path d="M20 10L866 9L860 239L818 246L728 241L643 247L550 242L470 247L389 242L297 248L205 243L112 248L21 243Z" fill="url(#inkfall)"/>' +
     '<path d="M20 10L866 9L860 239L818 246L728 241L643 247L550 242L470 247L389 242L297 248L205 243L112 248L21 243Z" fill="url(#paperfibres)" opacity=".85"/>' +
-    lampBloom(757,92,112,1.8) +
-    floatingPage(734,24,95,127,9) +
-    bookStack(626,204,.45,-7,5) +
-    ivyCluster(851,-31,.50,174,3) +
-    ivyCluster(31,-26,.42,-17,2) +
-    fairyLights(34,11,784,17,17,2.6) +
-    '<path d="M52 20L808 22L821 44L815 98L789 106L725 100L641 108L549 102L464 108L362 102L264 106L168 101L62 107L48 91Z" fill="#080605" opacity=".75" filter="url(#shadow)"/>' +
-    '<path d="M52 19L808 21L819 43L812 96L788 102L727 98L641 104L550 100L464 104L363 100L265 102L169 98L62 104L50 89Z" fill="url(#paper)"/>' +
+    lampBloom(757,78,126,1.8) +
+    lampBloom(142,89,76,.8) +
+    floatingPage(723,15,104,131,9) +
+    floatingPage(601,17,79,93,-8) +
+    bookStack(621,191,.43,-8,5) +
+    bookStack(82,185,.29,8,3) +
+    ivyCluster(851,-33,.62,174,3) +
+    ivyCluster(31,-29,.55,-17,2) +
+    hangingVines(399,-23,.40,-8,7) +
+    fairyLights(34,9,784,19,19,2.6) +
+    fairyLights(120,-3,621,12,14,1.4) +
+    '<path d="M48 15L825 14L839 42L827 104L791 112L716 102L643 111L555 104L457 111L355 105L252 109L151 103L70 111L52 93Z" fill="#140e0c" opacity=".36"/>' +
+    '<path d="M54 12L810 15L824 36L815 94L789 103L725 98L641 107L549 100L464 106L362 101L264 103L168 99L62 105L48 87Z" fill="#080605" opacity=".75" filter="url(#shadow)"/>' +
+    '<path d="M54 12L810 14L821 35L815 91L789 99L727 95L641 103L550 97L464 101L363 97L265 100L169 96L62 102L50 86Z" fill="url(#paper)"/>' +
+    '<path d="M65 19L791 17M68 94L740 95" stroke="#73553d" stroke-opacity=".22" stroke-width="1.1"/>' +
     '<text x="76" y="58" class="serif" font-size="25" font-weight="700" fill="#281b15">Total stars and forks from projects</text>' +
     '<text x="77" y="85" class="serif" font-size="25" font-weight="700" fill="#281b15">I have made and maintain</text>' +
-    tape(47,15,73,22,-8) +
+    tape(47,10,73,22,-8) +
+    tape(763,12,56,16,11) +
+    '<path d="M49 118L421 119L428 226L405 234L354 228L287 234L217 228L146 235L54 229Z" fill="#b9906d" opacity=".17"/>' +
+    '<path d="M436 119L802 114L817 227L790 235L728 228L668 235L588 229L525 235L441 229Z" fill="#d3b28b" opacity=".13"/>' +
     '<g transform="rotate(-2 254 182)">' +
     '<rect x="62" y="120" width="340" height="115" fill="#e2c5a1" opacity=".19" filter="url(#shadow)"/>' +
     '<path d="M54 113L405 116L402 226L58 228L55 211Z" fill="#241916" stroke="#bd9d7e" stroke-width="1.2"/>' +
@@ -533,6 +554,7 @@ export function starsAndForks(theme, data) {
     '<text x="168" y="188" class="headline reveal" font-size="59" fill="#f3ddc0">' + escape(starTotal) + '</text>' +
     '<text x="170" y="213" class="type" font-size="16" fill="#c4a17d">stars</text>' +
     '</g>' +
+    tape(373,105,66,15,7) +
     '<g transform="rotate(2 638 178)">' +
     '<rect x="444" y="120" width="342" height="115" fill="#e2c5a1" opacity=".19" filter="url(#shadow)"/>' +
     '<path d="M444 113L788 115L783 227L445 227L441 208Z" fill="#2e211a" stroke="#bd9d7e" stroke-width="1.2"/>' +
@@ -542,8 +564,8 @@ export function starsAndForks(theme, data) {
     '<text x="556" y="189" class="headline reveal" font-size="59" fill="#f3ddc0">' + escape(forkTotal) + '</text>' +
     '<text x="559" y="213" class="type" font-size="16" fill="#c4a17d">forks</text>' +
     '</g>' +
-    scratches(theme,296,210,255);
-  return svg(theme,255,
+    scratches(theme,296,295,244);
+  return svg(theme,244,
     "Total stars and forks from projects I have made and maintain. " +
     starTotal + " stars, " + forkTotal + " forks.",
     body);
