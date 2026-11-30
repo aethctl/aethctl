@@ -20,3 +20,5 @@ node profile/publish.mjs --off
 The watcher does **not** start automatically. Closing it does not automatically remove the last public track. Use `--off` to clear your listening history after ending a session. This is an explicit opt-in because track titles can reveal personal listening habits.
 
 The `listening-status` workflow regenerates both SVG files whenever its `profile/now.json` changes. GitHub image caching means status updates are not guaranteed instantaneous. Spotify playback on other devices is not covered by the local MPRIS source and requires separate API integration.
+
+The four Ryoku-related project panels embed the uploaded Ryoku logo from `profile/ryoku-logo.png` (optimised for the displayed size). Project art is linked directly to its repository. The README keeps all seven image panels adjacent, with no blank paragraph breaks between cards.
