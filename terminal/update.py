@@ -138,9 +138,9 @@ def uptime(today):
 def render(stats, theme, today):
     dark = theme == "dark"
     bg, fg, key, value, muted, add, delete = (
-        ("#1e1c23", "#e6ded7", "#c7aedf", "#a8c9b6", "#807781", "#a5c79c", "#e1a1a9")
+        ("#191b1e", "#f2f2f2", "#a4b9cf", "#c3d6c5", "#818991", "#a6c69b", "#d49b9b")
         if dark else
-        ("#f5efe8", "#403841", "#765186", "#3b6757", "#91838b", "#4f7546", "#a64c60")
+        ("#f5f6f7", "#24282d", "#435f7a", "#3e6750", "#68717c", "#467047", "#a54d50")
     )
     width, height = 1050, 430
     x, step, start = 365, 20, 35
@@ -185,7 +185,7 @@ def render(stats, theme, today):
     style = f"""text {{font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; font-size: 15px; white-space: pre; fill:{fg};}}
     .key {{fill:{key};}} .value {{fill:{value};}} .muted {{fill:{muted};}}
     .heading {{font-weight:bold;fill:{fg};}} .add {{fill:{add};}} .delete {{fill:{delete};}}
-    .avatar {{font-size:14px;fill:{key};}}"""
+    .avatar {{font-size:14px;fill:{fg};}}"""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">aethctl terminal profile</title>
   <desc id="desc">NixOS, Ryoku-dev, {uptime(today)}. {stats["owned"]} public repositories, {stats["contributed"]} contributed repositories, {stats["unique_default_branch_commits"]} unique authored default-branch commits and {stats["stars"]} project stars.</desc>
