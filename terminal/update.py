@@ -142,7 +142,7 @@ def render(stats, theme, today):
         if dark else
         ("#f5f6f7", "#24282d", "#435f7a", "#3e6750", "#68717c", "#467047", "#a54d50")
     )
-    width, height = 1050, 430
+    width, height = 1050, 490
     x, step, start = 365, 20, 35
     rows = []
     def span(t, cls=""):
@@ -163,31 +163,33 @@ def render(stats, theme, today):
     line(7, field("Languages.Programming", "Python, Nix, Lua, Go, JavaScript", 22))
     line(8, field("Languages.Computer", "HTML, CSS, JSON, QML, YAML, TOML, Markdown", 22))
     line(9, field("Languages.Real", "English", 22))
-    header(11, "Contact")
-    line(12, field("Discord", "aethctl"))
-    header(14, "GitHub Stats")
+    line(11, field("Hobbies.Hardware", "PC Building, Hardware Tuning", 22))
+    line(12, field("Hobbies.Software", "Linux Ricing, Open Source Development", 22))
+    header(14, "Contact")
+    line(15, field("Discord", "aethctl"))
+    header(17, "GitHub Stats")
     f = lambda k: f"{stats[k]:,}"
-    line(15, field("Repos", f("owned"), 10) + span("  {", "muted") +
+    line(18, field("Repos", f("owned"), 10) + span("  {", "muted") +
          span("Contributed", "key") + ": " + span(f("contributed"), "value") + span("}  |  ", "muted") +
          span("Project stars", "key") + ": " + span(f("stars"), "value"))
-    line(16, field("Commits", f("unique_default_branch_commits"), 10) + span("  |  ", "muted") +
+    line(19, field("Commits", f("unique_default_branch_commits"), 10) + span("  |  ", "muted") +
          span("Pull requests", "key") + ": " + span(f("pull_requests"), "value") + span("  |  ", "muted") +
          span("Followers", "key") + ": " + span(f("followers"), "value"))
-    line(17, field("Project forks", f("forks"), 18) + span("  |  ", "muted") +
+    line(20, field("Project forks", f("forks"), 18) + span("  |  ", "muted") +
          span("Contributions", "key") + ": " + span(f("contributions"), "value"))
     net = f"{stats['source_additions']-stats['source_deletions']:,}"
-    line(18, field("Net source lines", net, 18) + span("  (", "muted") +
+    line(21, field("Net source lines", net, 18) + span("  (", "muted") +
          span("+" + f("source_additions"), "add") + span(", ", "muted") +
          span("-" + f("source_deletions"), "delete") + span(")", "muted"))
     ascii_rows = []
     portrait = (ROOT / "avatar.txt").read_text().splitlines()
-    portrait_step = 360 / max(1, len(portrait) - 1)
+    portrait_step = 420 / max(1, len(portrait) - 1)
     for i, text in enumerate(portrait):
         ascii_rows.append(f'<text x="25" y="{start+i*portrait_step:.2f}" class="avatar">{escape(text)}</text>')
     style = f"""text {{font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; font-size: 15px; white-space: pre; fill:{fg};}}
     .key {{fill:{key};}} .value {{fill:{value};}} .muted {{fill:{muted};}}
     .heading {{font-weight:bold;fill:{fg};}} .add {{fill:{add};}} .delete {{fill:{delete};}}
-    .avatar {{font-size:10.5px;fill:{fg};}}"""
+    .avatar {{font-size:14.5px;fill:{fg};}}"""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">aethctl terminal profile</title>
   <desc id="desc">NixOS, Ryoku-dev, {uptime(today)}. {stats["owned"]} public repositories, {stats["contributed"]} contributed repositories, {stats["unique_default_branch_commits"]} unique authored default-branch commits and {stats["stars"]} project stars.</desc>
@@ -206,7 +208,7 @@ def main():
     stats = json.loads(path.read_text()) if args.offline else collect()
     today = dt.datetime.now(dt.timezone.utc).date()
     for theme in ("dark", "light"):
-        (ROOT / f"portrait-{theme}.svg").write_text(render(stats, theme, today))
+        (ROOT / f"profile-{theme}.svg").write_text(render(stats, theme, today))
     path.write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n")
 
 

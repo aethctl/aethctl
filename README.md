@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="terminal/portrait-dark.svg">
-  <img src="terminal/portrait-light.svg" width="100%" alt="aethctl@ryoku-dev: NixOS, languages, Discord and GitHub statistics">
+  <source media="(prefers-color-scheme: dark)" srcset="terminal/profile-dark.svg">
+  <img src="terminal/profile-light.svg" width="100%" alt="aethctl@ryoku-dev: NixOS, languages, Discord and GitHub statistics">
 </picture>
 
 <!--
