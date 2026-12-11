@@ -1,1 +1,16 @@
-<div align="center"><a href="https://github.com/aethctl"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cover-dark.svg"><img src="profile/cover-light.svg" width="100%" alt="AETHCTL. Ryoku core maintainer and serial ricer."></picture></a><a href="https://github.com/Ryoku-dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/stats-dark.svg"><img src="profile/stats-light.svg" width="100%" alt="Total stars and forks from projects I have made and maintain, across Ryoku-dev and aethctl public original repositories."></picture></a><a href="https://github.com/aethctl/valen"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aethctl/aethctl/listening-status/profile/listening-dark.svg"><img src="https://raw.githubusercontent.com/aethctl/aethctl/listening-status/profile/listening-light.svg" width="100%" alt="The Beach by The Neighbourhood, Wiped Out! (placeholder when playback is not connected)."></picture></a><a href="https://github.com/Ryoku-dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/footer-ryoku-dark.svg"><img src="profile/footer-ryoku-light.svg" width="50%" alt="Visit the Ryoku project"></picture></a><a href="https://discord.gg/xD6Xjvk844"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/footer-discord-dark.svg"><img src="profile/footer-discord-light.svg" width="50%" alt="Join the Ryoku on NixOS Discord server"></picture></a></div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="terminal/dark.svg">
+  <img src="terminal/light.svg" width="100%" alt="aethctl@ryoku-dev: NixOS, languages, Discord and GitHub statistics">
+</picture>
+
+<!--
+Terminal profile inspired by https://github.com/Andrew6rant/Andrew6rant.
+
+Stats are refreshed daily. Public repositories include personal repositories and
+repositories identified by GitHub contribution history (commits, PRs, issues
+and reviews). Project stars and forks are combined repository-level counts for
+owned or code-contributed public original projects, not personal accolades.
+Commits and line changes are authored default-branch commits, deduplicated by
+SHA across repositories. Line changes include generated files and are not a
+measure of hand-written source code. Deleted repositories are not counted.
+-->
