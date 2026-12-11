@@ -1,0 +1,206 @@
+{
+  "additions": 6673863,
+  "commit_contributions": 881,
+  "contributed": 30,
+  "contributions": 1088,
+  "deletions": 817305,
+  "followers": 20,
+  "forks": 264,
+  "issues": 4,
+  "owned": 9,
+  "pull_requests": 158,
+  "repositories": [
+    {
+      "commits": 0,
+      "fork": false,
+      "repo": "Puliczek/github-achievements-academy",
+      "stars": 1636
+    },
+    {
+      "commits": 31,
+      "fork": false,
+      "repo": "Ryoku-dev/.github",
+      "stars": 0
+    },
+    {
+      "commits": 63,
+      "fork": false,
+      "repo": "Ryoku-dev/NixOS-Documentation",
+      "stars": 1
+    },
+    {
+      "commits": 349,
+      "fork": false,
+      "repo": "Ryoku-dev/Ryoku-on-NixOS",
+      "stars": 102
+    },
+    {
+      "commits": 37,
+      "fork": true,
+      "repo": "Ryoku-dev/RyotunesNix",
+      "stars": 3
+    },
+    {
+      "commits": 25,
+      "fork": false,
+      "repo": "Ryoku-dev/ryoku",
+      "stars": 2325
+    },
+    {
+      "commits": 2,
+      "fork": false,
+      "repo": "Ryoku-dev/ryoku-docs-outdated-",
+      "stars": 1
+    },
+    {
+      "commits": 15,
+      "fork": false,
+      "repo": "Ryoku-dev/ryoku-profile-preview",
+      "stars": 0
+    },
+    {
+      "commits": 21,
+      "fork": false,
+      "repo": "Ryoku-dev/ryomanager",
+      "stars": 3
+    },
+    {
+      "commits": 93,
+      "fork": false,
+      "repo": "Ryoku-dev/ryostore",
+      "stars": 26
+    },
+    {
+      "commits": 52,
+      "fork": false,
+      "repo": "Ryoku-dev/ryostore-app",
+      "stars": 0
+    },
+    {
+      "commits": 29,
+      "fork": false,
+      "repo": "Ryoku-dev/ryostore-revamped",
+      "stars": 0
+    },
+    {
+      "commits": 0,
+      "fork": true,
+      "repo": "Ryoku-dev/ryotunes",
+      "stars": 17
+    },
+    {
+      "commits": 10,
+      "fork": false,
+      "repo": "aethctl/NixOS-on-WSL",
+      "stars": 1
+    },
+    {
+      "commits": 2,
+      "fork": false,
+      "repo": "aethctl/Nixstore",
+      "stars": 2
+    },
+    {
+      "commits": 3,
+      "fork": false,
+      "repo": "aethctl/Tendril",
+      "stars": 1
+    },
+    {
+      "commits": 52,
+      "fork": false,
+      "repo": "aethctl/Wallpaper-Megathread",
+      "stars": 2
+    },
+    {
+      "commits": 54,
+      "fork": false,
+      "repo": "aethctl/aethctl",
+      "stars": 1
+    },
+    {
+      "commits": 7,
+      "fork": false,
+      "repo": "aethctl/aethershift",
+      "stars": 2
+    },
+    {
+      "commits": 1,
+      "fork": false,
+      "repo": "aethctl/arcane-guard",
+      "stars": 2
+    },
+    {
+      "commits": 29,
+      "fork": false,
+      "repo": "aethctl/chroma-shell",
+      "stars": 1
+    },
+    {
+      "commits": 13,
+      "fork": false,
+      "repo": "aethctl/why",
+      "stars": 0
+    },
+    {
+      "commits": 0,
+      "fork": false,
+      "repo": "alifconstantine/tsukuyomi",
+      "stars": 1
+    },
+    {
+      "commits": 0,
+      "fork": false,
+      "repo": "ashmitvoid/ryotunes",
+      "stars": 2
+    },
+    {
+      "commits": 9,
+      "fork": false,
+      "repo": "clem612/ryofiles",
+      "stars": 3
+    },
+    {
+      "commits": 1,
+      "fork": false,
+      "repo": "dodo986/hikari",
+      "stars": 9
+    },
+    {
+      "commits": 9,
+      "fork": false,
+      "repo": "dodo986/valen",
+      "stars": 52
+    },
+    {
+      "commits": 4,
+      "fork": false,
+      "repo": "feelyourwarmth/feelyourwarmth",
+      "stars": 0
+    },
+    {
+      "commits": 0,
+      "fork": false,
+      "repo": "fossasia/member",
+      "stars": 1553
+    },
+    {
+      "commits": 2,
+      "fork": true,
+      "repo": "itsKontra/ryoku-fedora",
+      "stars": 4
+    }
+  ],
+  "reviews": 3,
+  "source_additions": 139400,
+  "source_counted_commits": 709,
+  "source_deletions": 43368,
+  "source_excluded_commits": {
+    "bulk change": 20,
+    "initial snapshot": 11,
+    "merge": 167,
+    "upstream or content import": 2
+  },
+  "stars": 2536,
+  "unique_default_branch_commits": 909
+}

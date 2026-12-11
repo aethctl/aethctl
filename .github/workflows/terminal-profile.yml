@@ -1,0 +1,32 @@
+name: Refresh terminal profile
+
+on:
+  schedule:
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: terminal-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh profile statistics and uptime
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: python3 terminal/update.py
+      - name: Commit refreshed profile
+        run: |
+          git add terminal/stats.json terminal/source-cache.json terminal/dark.svg terminal/light.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh terminal profile"
+          git pull --rebase
+          git push

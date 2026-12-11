@@ -1,1 +1,19 @@
-<div align="center"><a href="https://github.com/aethctl"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cover-dark.svg"><img src="profile/cover-light.svg" width="100%" alt="AETHCTL. Ryoku core maintainer and serial ricer."></picture></a><a href="https://github.com/Ryoku-dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/stats-dark.svg"><img src="profile/stats-light.svg" width="100%" alt="Total stars and forks from projects I have made and maintain, across Ryoku-dev and aethctl public original repositories."></picture></a><a href="https://github.com/Ryoku-dev/Ryoku-on-NixOS"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/press-1-dark.svg"><img src="profile/press-1-light.svg" width="100%" alt="Ryoku on NixOS"></picture></a><a href="https://github.com/Ryoku-dev/ryoku"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/press-2-dark.svg"><img src="profile/press-2-light.svg" width="100%" alt="Ryoku"></picture></a><a href="https://github.com/Ryoku-dev/ryomanager"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/press-3-dark.svg"><img src="profile/press-3-light.svg" width="100%" alt="Ryomanager"></picture></a><a href="https://github.com/Ryoku-dev/ryomarket"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/press-4-dark.svg"><img src="profile/press-4-light.svg" width="100%" alt="Ryomarket"></picture></a><a href="https://github.com/aethctl/why"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/press-5-dark.svg"><img src="profile/press-5-light.svg" width="100%" alt="why"></picture></a><a href="https://github.com/aethctl/valen"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aethctl/aethctl/listening-status/profile/listening-dark.svg"><img src="https://raw.githubusercontent.com/aethctl/aethctl/listening-status/profile/listening-light.svg" width="100%" alt="The Beach by The Neighbourhood, Wiped Out! (placeholder when playback is not connected)."></picture></a><a href="https://github.com/Ryoku-dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/footer-ryoku-dark.svg"><img src="profile/footer-ryoku-light.svg" width="50%" alt="Visit the Ryoku project"></picture></a><a href="https://discord.gg/xD6Xjvk844"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/footer-discord-dark.svg"><img src="profile/footer-discord-light.svg" width="50%" alt="Join the Ryoku on NixOS Discord server"></picture></a></div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="terminal/dark.svg">
+  <img src="terminal/light.svg" width="100%" alt="aethctl@ryoku-dev: NixOS, languages, Discord and GitHub statistics">
+</picture>
+
+<!--
+Terminal profile inspired by https://github.com/Andrew6rant/Andrew6rant.
+
+Stats are refreshed daily. Public repositories include personal repositories and
+repositories identified by GitHub contribution history (commits, PRs, issues
+and reviews). Project stars and forks are combined repository-level counts for
+owned or code-contributed public original projects, not personal accolades.
+Commits and line changes are authored default-branch commits, deduplicated by
+SHA across repositories. Source line changes use an extension allowlist and exclude generated files,
+vendored directories, assets, lockfiles, initial snapshots, merges, incomplete
+file lists and bulk changes (at least 100 files and 20,000 changed lines),
+plus large identifiable imports. This is a conservative activity metric, not
+a measure of hand-written code. Deleted repositories are not counted.
+-->
