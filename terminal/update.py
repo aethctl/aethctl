@@ -6,6 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 from xml.sax.saxutils import escape
+from source_stats import collect_source
 
 ROOT = Path(__file__).resolve().parent
 LOGIN = "aethctl"
@@ -34,7 +35,7 @@ def scan(name, author):
             nameWithOwner isFork isPrivate stargazerCount forkCount
             defaultBranchRef { target { ... on Commit {
               history(first:100,after:$cursor,author:{id:$id}) {
-                nodes { oid additions deletions } pageInfo { hasNextPage endCursor }
+                nodes { oid additions deletions messageHeadline parents(first:2) { totalCount } changedFilesIfAvailable } pageInfo { hasNextPage endCursor }
               }
             } } }
           }
@@ -45,7 +46,7 @@ def scan(name, author):
         if not history:
             break
         for commit in history["nodes"]:
-            commits[commit["oid"]] = (commit["additions"], commit["deletions"])
+            commits[commit["oid"]] = dict(commit, repo=result["nameWithOwner"])
         if not history["pageInfo"]["hasNextPage"]:
             break
         cursor = history["pageInfo"]["endCursor"]
@@ -108,14 +109,16 @@ def collect():
                 forks += repo["forkCount"]
             details.append({"repo": repo["nameWithOwner"], "commits": len(commits),
                             "stars": repo["stargazerCount"], "fork": repo["isFork"]})
+    filtered = collect_source(unique)
     return {
+        **filtered,
         "owned": len(owned), "contributed": len(repos), "stars": stars, "forks": forks,
         "followers": user["followers"]["totalCount"], "commit_contributions": totals["commit"],
         "pull_requests": totals["pullRequest"], "issues": totals["issue"],
         "reviews": totals["pullRequestReview"], "contributions": contributions,
         "unique_default_branch_commits": len(unique),
-        "additions": sum(x[0] for x in unique.values()),
-        "deletions": sum(x[1] for x in unique.values()), "repositories": details,
+        "additions": sum(x["additions"] for x in unique.values()),
+        "deletions": sum(x["deletions"] for x in unique.values()), "repositories": details,
     }
 
 
@@ -172,10 +175,10 @@ def render(stats, theme, today):
          span("Followers", "key") + ": " + span(f("followers"), "value"))
     line(17, field("Project forks", f("forks"), 18) + span("  |  ", "muted") +
          span("Contributions", "key") + ": " + span(f("contributions"), "value"))
-    net = f"{stats['additions']-stats['deletions']:,}"
-    line(18, field("Net changed lines", net, 18) + span("  (", "muted") +
-         span("+" + f("additions"), "add") + span(", ", "muted") +
-         span("-" + f("deletions"), "delete") + span(")", "muted"))
+    net = f"{stats['source_additions']-stats['source_deletions']:,}"
+    line(18, field("Net source lines", net, 18) + span("  (", "muted") +
+         span("+" + f("source_additions"), "add") + span(", ", "muted") +
+         span("-" + f("source_deletions"), "delete") + span(")", "muted"))
     ascii_rows = []
     for i, text in enumerate((ROOT / "avatar.txt").read_text().splitlines()):
         ascii_rows.append(f'<text x="20" y="{start+i*step}" class="avatar">{escape(text)}</text>')

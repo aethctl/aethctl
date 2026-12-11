@@ -192,6 +192,15 @@
     }
   ],
   "reviews": 3,
+  "source_additions": 139400,
+  "source_counted_commits": 709,
+  "source_deletions": 43368,
+  "source_excluded_commits": {
+    "bulk change": 20,
+    "initial snapshot": 11,
+    "merge": 167,
+    "upstream or content import": 2
+  },
   "stars": 2536,
   "unique_default_branch_commits": 909
 }

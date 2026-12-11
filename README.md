@@ -11,6 +11,9 @@ repositories identified by GitHub contribution history (commits, PRs, issues
 and reviews). Project stars and forks are combined repository-level counts for
 owned or code-contributed public original projects, not personal accolades.
 Commits and line changes are authored default-branch commits, deduplicated by
-SHA across repositories. Line changes include generated files and are not a
-measure of hand-written source code. Deleted repositories are not counted.
+SHA across repositories. Source line changes use an extension allowlist and exclude generated files,
+vendored directories, assets, lockfiles, initial snapshots, merges, incomplete
+file lists and bulk changes (at least 100 files and 20,000 changed lines),
+plus large identifiable imports. This is a conservative activity metric, not
+a measure of hand-written code. Deleted repositories are not counted.
 -->
