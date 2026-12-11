@@ -160,7 +160,7 @@ def render(stats, theme, today):
         ("Kernel", "7.3.2-zen"), ("IDE", "LazyVim, Zed"),
     ), 1):
         line(i, field(label, val))
-    line(7, field("Languages.Programming", "Python, Nix, Lua, Go, Rust, JavaScript, Bash", 22))
+    line(7, field("Languages.Programming", "Python, Nix, Lua, Go, JavaScript", 22))
     line(8, field("Languages.Computer", "HTML, CSS, JSON, QML, YAML, TOML, Markdown", 22))
     line(9, field("Languages.Real", "English", 22))
     header(11, "Contact")
