@@ -206,7 +206,7 @@ def main():
     stats = json.loads(path.read_text()) if args.offline else collect()
     today = dt.datetime.now(dt.timezone.utc).date()
     for theme in ("dark", "light"):
-        (ROOT / f"{theme}.svg").write_text(render(stats, theme, today))
+        (ROOT / f"portrait-{theme}.svg").write_text(render(stats, theme, today))
     path.write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n")
 
 
