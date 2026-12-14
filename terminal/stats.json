@@ -1,20 +1,20 @@
 {
-  "additions": 6677337,
-  "commit_contributions": 915,
+  "additions": 6701866,
+  "commit_contributions": 932,
   "contributed": 30,
-  "contributions": 1129,
-  "deletions": 817437,
+  "contributions": 1148,
+  "deletions": 819012,
   "followers": 20,
-  "forks": 254,
+  "forks": 258,
   "issues": 4,
   "owned": 9,
-  "pull_requests": 162,
+  "pull_requests": 164,
   "repositories": [
     {
       "commits": 0,
       "fork": false,
       "repo": "Puliczek/github-achievements-academy",
-      "stars": 1639
+      "stars": 1641
     },
     {
       "commits": 31,
@@ -44,7 +44,7 @@
       "commits": 25,
       "fork": false,
       "repo": "Ryoku-dev/ryoku",
-      "stars": 2338
+      "stars": 2354
     },
     {
       "commits": 2,
@@ -71,7 +71,7 @@
       "stars": 26
     },
     {
-      "commits": 52,
+      "commits": 69,
       "fork": false,
       "repo": "Ryoku-dev/ryostore-app",
       "stars": 0
@@ -192,15 +192,15 @@
     }
   ],
   "reviews": 3,
-  "source_additions": 139767,
-  "source_counted_commits": 713,
-  "source_deletions": 43386,
+  "source_additions": 149759,
+  "source_counted_commits": 728,
+  "source_deletions": 43673,
   "source_excluded_commits": {
     "bulk change": 20,
     "initial snapshot": 11,
-    "merge": 167,
+    "merge": 169,
     "upstream or content import": 2
   },
-  "stars": 2551,
-  "unique_default_branch_commits": 913
+  "stars": 2567,
+  "unique_default_branch_commits": 930
 }
