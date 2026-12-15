@@ -1,13 +1,13 @@
 {
-  "additions": 6701866,
-  "commit_contributions": 932,
-  "contributed": 30,
-  "contributions": 1148,
-  "deletions": 819012,
+  "additions": 6708629,
+  "commit_contributions": 972,
+  "contributed": 31,
+  "contributions": 1161,
+  "deletions": 824290,
   "followers": 20,
-  "forks": 258,
+  "forks": 259,
   "issues": 4,
-  "owned": 9,
+  "owned": 10,
   "pull_requests": 164,
   "repositories": [
     {
@@ -29,10 +29,10 @@
       "stars": 1
     },
     {
-      "commits": 350,
+      "commits": 358,
       "fork": false,
       "repo": "Ryoku-dev/Ryoku-on-NixOS",
-      "stars": 102
+      "stars": 103
     },
     {
       "commits": 37,
@@ -44,7 +44,7 @@
       "commits": 25,
       "fork": false,
       "repo": "Ryoku-dev/ryoku",
-      "stars": 2354
+      "stars": 2373
     },
     {
       "commits": 2,
@@ -71,7 +71,7 @@
       "stars": 26
     },
     {
-      "commits": 69,
+      "commits": 74,
       "fork": false,
       "repo": "Ryoku-dev/ryostore-app",
       "stars": 0
@@ -87,6 +87,12 @@
       "fork": true,
       "repo": "Ryoku-dev/ryotunes",
       "stars": 17
+    },
+    {
+      "commits": 28,
+      "fork": false,
+      "repo": "aethctl/NixOS",
+      "stars": 0
     },
     {
       "commits": 10,
@@ -170,7 +176,7 @@
       "commits": 9,
       "fork": false,
       "repo": "dodo986/valen",
-      "stars": 54
+      "stars": 53
     },
     {
       "commits": 4,
@@ -182,7 +188,7 @@
       "commits": 0,
       "fork": false,
       "repo": "fossasia/member",
-      "stars": 1553
+      "stars": 1554
     },
     {
       "commits": 2,
@@ -192,15 +198,15 @@
     }
   ],
   "reviews": 3,
-  "source_additions": 149759,
-  "source_counted_commits": 728,
-  "source_deletions": 43673,
+  "source_additions": 150054,
+  "source_counted_commits": 768,
+  "source_deletions": 44135,
   "source_excluded_commits": {
     "bulk change": 20,
-    "initial snapshot": 11,
+    "initial snapshot": 12,
     "merge": 169,
     "upstream or content import": 2
   },
-  "stars": 2567,
-  "unique_default_branch_commits": 930
+  "stars": 2586,
+  "unique_default_branch_commits": 971
 }
