@@ -1,23 +1,23 @@
 {
-  "additions": 6708629,
-  "commit_contributions": 973,
+  "additions": 8434090,
+  "commit_contributions": 1216,
   "contributed": 31,
-  "contributions": 1162,
-  "deletions": 824290,
+  "contributions": 1408,
+  "deletions": 1650470,
   "followers": 20,
-  "forks": 259,
+  "forks": 262,
   "issues": 4,
   "owned": 10,
-  "pull_requests": 164,
+  "pull_requests": 167,
   "repositories": [
     {
       "commits": 0,
       "fork": false,
       "repo": "Puliczek/github-achievements-academy",
-      "stars": 1641
+      "stars": 1642
     },
     {
-      "commits": 31,
+      "commits": 33,
       "fork": false,
       "repo": "Ryoku-dev/.github",
       "stars": 0
@@ -29,7 +29,7 @@
       "stars": 1
     },
     {
-      "commits": 358,
+      "commits": 558,
       "fork": false,
       "repo": "Ryoku-dev/Ryoku-on-NixOS",
       "stars": 104
@@ -41,10 +41,10 @@
       "stars": 3
     },
     {
-      "commits": 25,
+      "commits": 62,
       "fork": false,
       "repo": "Ryoku-dev/ryoku",
-      "stars": 2378
+      "stars": 2385
     },
     {
       "commits": 2,
@@ -65,7 +65,7 @@
       "stars": 3
     },
     {
-      "commits": 122,
+      "commits": 126,
       "fork": false,
       "repo": "Ryoku-dev/ryostore",
       "stars": 26
@@ -86,7 +86,7 @@
       "commits": 0,
       "fork": true,
       "repo": "Ryoku-dev/ryotunes",
-      "stars": 17
+      "stars": 18
     },
     {
       "commits": 28,
@@ -198,15 +198,15 @@
     }
   ],
   "reviews": 3,
-  "source_additions": 150054,
-  "source_counted_commits": 768,
-  "source_deletions": 44135,
+  "source_additions": 179658,
+  "source_counted_commits": 940,
+  "source_deletions": 49047,
   "source_excluded_commits": {
     "bulk change": 20,
     "initial snapshot": 12,
-    "merge": 169,
+    "merge": 240,
     "upstream or content import": 2
   },
-  "stars": 2592,
-  "unique_default_branch_commits": 971
+  "stars": 2599,
+  "unique_default_branch_commits": 1214
 }
