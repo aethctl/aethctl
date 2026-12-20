@@ -1,20 +1,20 @@
 {
-  "additions": 8434090,
-  "commit_contributions": 1216,
-  "contributed": 31,
-  "contributions": 1408,
-  "deletions": 1650470,
-  "followers": 20,
-  "forks": 266,
+  "additions": 8482094,
+  "commit_contributions": 1234,
+  "contributed": 32,
+  "contributions": 1427,
+  "deletions": 1665952,
+  "followers": 22,
+  "forks": 273,
   "issues": 4,
   "owned": 10,
-  "pull_requests": 167,
+  "pull_requests": 168,
   "repositories": [
     {
       "commits": 0,
       "fork": false,
       "repo": "Puliczek/github-achievements-academy",
-      "stars": 1641
+      "stars": 1640
     },
     {
       "commits": 33,
@@ -29,7 +29,7 @@
       "stars": 1
     },
     {
-      "commits": 558,
+      "commits": 574,
       "fork": false,
       "repo": "Ryoku-dev/Ryoku-on-NixOS",
       "stars": 105
@@ -41,10 +41,16 @@
       "stars": 3
     },
     {
+      "commits": 1,
+      "fork": false,
+      "repo": "Ryoku-dev/hikari",
+      "stars": 1
+    },
+    {
       "commits": 62,
       "fork": false,
       "repo": "Ryoku-dev/ryoku",
-      "stars": 2391
+      "stars": 2401
     },
     {
       "commits": 2,
@@ -71,7 +77,7 @@
       "stars": 26
     },
     {
-      "commits": 74,
+      "commits": 75,
       "fork": false,
       "repo": "Ryoku-dev/ryostore-app",
       "stars": 0
@@ -170,7 +176,7 @@
       "commits": 1,
       "fork": false,
       "repo": "dodo986/hikari",
-      "stars": 9
+      "stars": 10
     },
     {
       "commits": 9,
@@ -188,7 +194,7 @@
       "commits": 0,
       "fork": false,
       "repo": "fossasia/member",
-      "stars": 1554
+      "stars": 1552
     },
     {
       "commits": 2,
@@ -198,15 +204,15 @@
     }
   ],
   "reviews": 3,
-  "source_additions": 179658,
-  "source_counted_commits": 940,
-  "source_deletions": 49047,
+  "source_additions": 183636,
+  "source_counted_commits": 953,
+  "source_deletions": 51421,
   "source_excluded_commits": {
     "bulk change": 20,
     "initial snapshot": 12,
-    "merge": 240,
+    "merge": 244,
     "upstream or content import": 2
   },
-  "stars": 2609,
-  "unique_default_branch_commits": 1214
+  "stars": 2621,
+  "unique_default_branch_commits": 1231
 }
