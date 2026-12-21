@@ -5,7 +5,7 @@
   "contributions": 1427,
   "deletions": 1665952,
   "followers": 22,
-  "forks": 273,
+  "forks": 275,
   "issues": 4,
   "owned": 10,
   "pull_requests": 168,
@@ -26,13 +26,13 @@
       "commits": 63,
       "fork": false,
       "repo": "Ryoku-dev/NixOS-Documentation",
-      "stars": 1
+      "stars": 2
     },
     {
       "commits": 574,
       "fork": false,
       "repo": "Ryoku-dev/Ryoku-on-NixOS",
-      "stars": 105
+      "stars": 104
     },
     {
       "commits": 37,
@@ -50,7 +50,7 @@
       "commits": 62,
       "fork": false,
       "repo": "Ryoku-dev/ryoku",
-      "stars": 2401
+      "stars": 2406
     },
     {
       "commits": 2,
@@ -182,7 +182,7 @@
       "commits": 9,
       "fork": false,
       "repo": "dodo986/valen",
-      "stars": 56
+      "stars": 57
     },
     {
       "commits": 4,
@@ -194,7 +194,7 @@
       "commits": 0,
       "fork": false,
       "repo": "fossasia/member",
-      "stars": 1552
+      "stars": 1553
     },
     {
       "commits": 2,
@@ -213,6 +213,6 @@
     "merge": 244,
     "upstream or content import": 2
   },
-  "stars": 2621,
+  "stars": 2627,
   "unique_default_branch_commits": 1231
 }
