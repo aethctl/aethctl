@@ -1,11 +1,11 @@
 {
-  "additions": 8482204,
-  "commit_contributions": 1236,
-  "contributed": 32,
-  "contributions": 1430,
-  "deletions": 1665954,
-  "followers": 22,
-  "forks": 305,
+  "additions": 8482704,
+  "commit_contributions": 1238,
+  "contributed": 33,
+  "contributions": 1432,
+  "deletions": 1666010,
+  "followers": 24,
+  "forks": 311,
   "issues": 4,
   "owned": 10,
   "pull_requests": 169,
@@ -29,7 +29,7 @@
       "stars": 3
     },
     {
-      "commits": 576,
+      "commits": 577,
       "fork": false,
       "repo": "Ryoku-dev/Ryoku-on-NixOS",
       "stars": 109
@@ -50,7 +50,7 @@
       "commits": 62,
       "fork": false,
       "repo": "Ryoku-dev/ryoku",
-      "stars": 2488
+      "stars": 2495
     },
     {
       "commits": 2,
@@ -71,10 +71,16 @@
       "stars": 3
     },
     {
+      "commits": 1,
+      "fork": false,
+      "repo": "Ryoku-dev/ryoni",
+      "stars": 4
+    },
+    {
       "commits": 126,
       "fork": false,
       "repo": "Ryoku-dev/ryostore",
-      "stars": 28
+      "stars": 29
     },
     {
       "commits": 75,
@@ -194,7 +200,7 @@
       "commits": 0,
       "fork": false,
       "repo": "fossasia/member",
-      "stars": 1557
+      "stars": 1558
     },
     {
       "commits": 2,
@@ -205,14 +211,14 @@
   ],
   "reviews": 3,
   "source_additions": 183650,
-  "source_counted_commits": 954,
+  "source_counted_commits": 955,
   "source_deletions": 51422,
   "source_excluded_commits": {
     "bulk change": 20,
     "initial snapshot": 12,
-    "merge": 245,
+    "merge": 246,
     "upstream or content import": 2
   },
-  "stars": 2728,
-  "unique_default_branch_commits": 1233
+  "stars": 2740,
+  "unique_default_branch_commits": 1235
 }
